@@ -36,7 +36,11 @@ def review_scenes(records, max_cloud):
 def summarize_results(results):
     """Count the stored statuses, including three zero counts for empty input."""
     counts = {"ELIGIBLE": 0, "CLOUDY": 0, "INVALID": 0}
-    for record in results:
+
+    for count in results:
+        status = count["status"]
+        counts[status] = counts[status] + 1
+        
     # TASK C3: write a loop that counts the status in each result dictionary.
     return counts
 
