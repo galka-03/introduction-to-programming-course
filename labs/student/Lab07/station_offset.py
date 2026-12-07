@@ -18,6 +18,10 @@ def read_positions(input_path):
     positions = positions.sort_values("date")
 
     # A. Add east_mm and north_mm by converting the two position columns.
+    positions["east_mm"] = positions["east_m"]*1000
+    positions["north_mm"] = positions["north_m"]*1000
+    
+
 
     return positions
 
@@ -32,6 +36,7 @@ def plot_time_series(positions, station_id, event_date, output_path, reference_d
     # East figure
     plt.figure(figsize=(9, 4.5), layout="constrained")
     # B1. Use plt.plot to plot east position in mm against date.
+    plt.plot(positions["date"], positions["east_mm"], marker="o", linestyle="none")
     plt.axvline(event_day, color="0.35", linestyle="--")
     plt.xlabel("Date")
     plt.ylabel("East position (mm)")
@@ -42,6 +47,7 @@ def plot_time_series(positions, station_id, event_date, output_path, reference_d
     # North figure
     plt.figure(figsize=(9, 4.5), layout="constrained")
     # B2. Use plt.plot to plot north position in mm against date.
+    plt.plot(positions["date"], positions["north_mm"], marker="o", linestyle="none")
     plt.axvline(event_day, color="0.35", linestyle="--")
     plt.xlabel("Date")
     plt.ylabel("North position (mm)")
@@ -52,11 +58,21 @@ def plot_time_series(positions, station_id, event_date, output_path, reference_d
 
 def estimate_offset(positions, before_date, after_date):
     """Return the signed offset components in mm, or None without a comparison."""
+     
     # C1. Use the date column to select the before and after rows.
+    before_rows = positions.loc[positions["date"] == pd.Timestamp(before_date)]
+    after_rows = positions.loc[positions["date"] == pd.Timestamp(after_date)]
     # C2. Check that each selection contains exactly one row.
-    # C3. Return a dictionary with delta_east_mm and delta_north_mm.
-    return None
+    if len(before_rows) !=1 or len(after_rows) != 1:
+        return None
 
+    before = before_rows.iloc[0]
+    after = after_rows.iloc[0]
+
+    # C3. Return a dictionary with delta_east_mm and delta_north_mm.
+   
+    return  {"delta_east_mm" : after["east_mm"] - before["east_mm"],
+             "delta_north_mm" : after["north_mm"] - before["north_mm"]}
 
 def main():
     input_path = LAB_DIR / "data" / "POMM.csv"
