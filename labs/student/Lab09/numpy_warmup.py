@@ -36,8 +36,10 @@ print(table.shape)           # (3, 3)
 print(table[:, 0])           # first column: [2004.1 2004.2 2004.3]
 print(table[1, :])           # second row:  [2004.2 0.5 1.09]
 
+
 # W6. Fit a straight line.
 t = np.array([0.0, 1.0, 2.0])
 x = np.array([1.0, 3.0, 5.0])
 slope, intercept = np.polyfit(t, x, 1)
 print(slope, intercept)      # 2.0 1.0  (x = 2t + 1)
+

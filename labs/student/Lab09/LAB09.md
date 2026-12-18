@@ -42,6 +42,8 @@ Start with `import numpy as np` at the top. Everyone writes `np`, so you will se
 
 **W1. A list and an array.** Make a list `values = [1.0, 2.0, 3.0]` and print `values * 2`. Then make an array `a = np.array(values)` and print `a * 2`, `a * 1000` and `a + a`. What is different?
 
+when we multiply a list *2 it just repeats the things inside - it does not perform mathematical operations
+
 **W2. One number from many.** Print `len(a)`, `np.mean(a)` and `np.std(a)`. Check the standard deviation by hand. Subtract the mean from each value, square, average the squares, then take the square root.
 
 **W3. Pick by position.** Print `a[0]`, `a[-1]` and `a[:2]`.
@@ -148,11 +150,11 @@ Make `north = north_mm[before]`, call `detrend`, and print the slope, the raw st
 
 **Checkpoint:** north slope +28.993 mm/yr, detrended standard deviation 3.988 mm.
 
-East is negative and north is positive. Which direction is POMM drifting on a map? Compare it with the direction of the Pacific plate relative to North America.
+East is negative and north is positive. Which direction is POMM drifting on a map? Compare it with the direction of the Pacific plate relative to North America. it is drifting towards northwest
 
 ### H3. Is the earthquake offset bigger than the noise? · 10 minutes
 
-Divide the Lab 07 offsets (37.706 mm east, 10.535 mm north) by your detrended standard deviations from steps 7 and H2. Record both ratios. Which component of the earthquake offset do you trust more, and why?
+Divide the Lab 07 offsets (37.706 mm east, 10.535 mm north) by your detrended standard deviations from steps 7 and H2. Record both ratios. Which component of the earthquake offset do you trust more, and why? I trust more the bigger ratio so the east one because its easier here to distinguish real offset than just noise
 
 ### H4. A second station: CRBT after 2005 · 20 minutes
 
